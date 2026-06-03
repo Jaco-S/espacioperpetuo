@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Noor · Espacios Sagrados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0E1B2A;
+  --ink2:#1A2E45;
+  --gold:#B8960C;
+  --gold2:#D4AF37;
+  --gold3:#F0D060;
+  --gold-dim:#8A6E08;
+  --cream:#FAF6ED;
+  --cream2:#F2EAD5;
+  --cream3:#E8DFC8;
+  --parchment:#F7F0DC;
+  --avail:#1B4D35;
+  --avail-mid:#2E7D52;
+  --avail-light:#A8D5B0;
+  --sold:#6B2A2A;
+  --sold-mid:#A03030;
+  --sold-light:#E8B0A0;
+  --reserved:#4A3500;
+  --reserved-mid:#8B6500;
+  --reserved-light:#F0D080;
+  --shadow:rgba(14,27,42,0.18);
+  --glow:rgba(212,175,55,0.25);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--ink);
+  color:var(--cream);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ─── BACKGROUND PATTERN ─── */
+.bg-pattern{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-color:var(--ink);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(180,140,20,0.12) 0%, transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='rgba(180,140,20,0.06)' stroke-width='0.5'%3E%3Cpath d='M30 5 L55 17.5 L55 42.5 L30 55 L5 42.5 L5 17.5Z'/%3E%3Cpath d='M30 15 L47 24 L47 36 L30 45 L13 36 L13 24Z'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ─── WRAPPER ─── */
+.page{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 1.5rem 4rem;}
+
+/* ─── HERO HEADER ─── */
+.hero{
+  text-align:center;
+  padding:3.5rem 1rem 2.5rem;
+  position:relative;
+}
+.hero-ornament{
+  font-size:2.2rem;
+  color:var(--gold2);
+  letter-spacing:0.3em;
+  margin-bottom:0.5rem;
+  opacity:0.9;
+  animation:fadeInDown 1s ease both;
+}
+.hero-arabic{
+  font-family:'Amiri',serif;
+  font-size:2.8rem;
+  color:var(--gold3);
+  line-height:1.2;
+  margin-bottom:0.4rem;
+  text-shadow:0 2px 20px rgba(212,175,55,0.4);
+  animation:fadeInDown 1s 0.1s ease both;
+  direction:rtl;
+}
+.hero-title{
+  font-family:'Cinzel',serif;
+  font-size:clamp(1.5rem,3vw,2.4rem);
+  font-weight:700;
+  color:var(--cream);
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  margin-bottom:0.5rem;
+  animation:fadeInDown 1s 0.2s ease both;
+}
+.hero-subtitle{
+  font-size:0.85rem;
+  color:var(--gold2);
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  margin-bottom:1.5rem;
+  animation:fadeInDown 1s 0.3s ease both;
+}
+.hero-divider{
+  display:flex;align-items:center;justify-content:center;gap:1rem;
+  margin:0 auto 1.5rem;max-width:500px;
+  animation:fadeIn 1.2s 0.4s ease both;
+}
+.hero-divider::before,.hero-divider::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(to right, transparent, var(--gold2), transparent);
+}
+.hero-divider-gem{
+  width:8px;height:8px;
+  background:var(--gold2);
+  transform:rotate(45deg);
+  flex-shrink:0;
+}
+.hero-description{
+  max-width:600px;margin:0 auto;
+  font-size:0.95rem;color:rgba(250,246,237,0.7);
+  line-height:1.8;
+  animation:fadeIn 1.2s 0.5s ease both;
+}
+
+/* ─── STATS BAR ─── */
+.stats-bar{
+  display:flex;justify-content:center;gap:0;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(212,175,55,0.2);
+  border-radius:12px;
+  margin:2rem auto;max-width:500px;
+  overflow:hidden;
+  animation:fadeIn 1s 0.6s ease both;
+}
+.stat-item{
+  flex:1;text-align:center;padding:1rem 1.5rem;
+  border-right:1px solid rgba(212,175,55,0.15);
+  transition:background 0.3s;
+}
+.stat-item:last-child{border-right:none}
+.stat-item:hover{background:rgba(212,175,55,0.06)}
+.stat-num{
+  font-family:'Cinzel',serif;
+  font-size:1.8rem;font-weight:700;
+  color:var(--gold3);
+  line-height:1;margin-bottom:0.3rem;
+  transition:all 0.4s;
+}
+.stat-label{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(250,246,237,0.45)}
+
+/* ─── LEGEND ─── */
+.legend{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem;
+  margin-bottom:2rem;
+  animation:fadeIn 1s 0.7s ease both;
+}
+.legend-item{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:rgba(250,246,237,0.6);letter-spacing:0.05em}
+.legend-swatch{
+  width:20px;height:14px;border-radius:3px;
+  box-shadow:0 1px 4px rgba(0,0,0,0.3);
+}
+.sw-avail{background:linear-gradient(135deg,var(--avail-mid),var(--avail))}
+.sw-sold{background:linear-gradient(135deg,var(--sold-mid),var(--sold))}
+.sw-reserved{background:linear-gradient(135deg,var(--reserved-mid),var(--reserved))}
+
+/* ─── FLOOR PLAN SECTION ─── */
+.floor-section{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(212,175,55,0.18);
+  border-radius:20px;
+  padding:2.5rem;
+  margin-bottom:2rem;
+  animation:fadeIn 1s 0.8s ease both;
+}
+.floor-label{
+  text-align:center;
+  font-family:'Cinzel',serif;font-size:0.7rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold2);margin-bottom:1.5rem;
+  opacity:0.8;
+}
+
+/* ─── SVG PLAN WRAPPER ─── */
+.plan-container{
+  max-width:780px;margin:0 auto;
+  filter:drop-shadow(0 8px 30px rgba(0,0,0,0.4));
+}
+.plan-container svg{width:100%;height:auto;display:block}
+
+/* ─── INFO BAR ─── */
+.info-bar{
+  margin-top:2rem;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(212,175,55,0.2);
+  border-radius:12px;
+  padding:1.25rem 1.5rem;
+  min-height:68px;
+  display:flex;align-items:center;
+  transition:all 0.4s;
+}
+.info-empty{
+  flex:1;text-align:center;
+  font-size:0.82rem;letter-spacing:0.1em;
+  color:rgba(250,246,237,0.35);
+}
+.info-content{
+  display:none;flex:1;
+  align-items:center;justify-content:space-between;gap:1rem;
+  flex-wrap:wrap;
+}
+.info-left{}
+.info-space-name{
+  font-family:'Cinzel',serif;font-size:1.1rem;font-weight:600;
+  color:var(--gold3);margin-bottom:0.2rem;
+}
+.info-space-detail{font-size:0.78rem;color:rgba(250,246,237,0.5);letter-spacing:0.08em}
+.info-right{display:flex;align-items:center;gap:1rem;flex-shrink:0}
+.info-price{
+  font-family:'Cinzel',serif;font-size:1.3rem;font-weight:600;color:var(--avail-light)
+}
+.btn-acquire{
+  background:var(--gold2);color:var(--ink);
+  border:none;border-radius:8px;
+  padding:0.6rem 1.4rem;
+  font-family:'Cinzel',serif;font-size:0.75rem;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;
+  transition:all 0.2s;
+  white-space:nowrap;
+}
+.btn-acquire:hover{background:var(--gold3);transform:translateY(-1px);box-shadow:0 4px 16px var(--glow)}
+.btn-acquire:active{transform:scale(0.97)}
+
+/* ─── FEATURES SECTION ─── */
+.features{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1px;
+  background:rgba(212,175,55,0.12);
+  border:1px solid rgba(212,175,55,0.18);
+  border-radius:16px;overflow:hidden;
+  margin:2rem 0;
+  animation:fadeIn 1s 1s ease both;
+}
+.feature-card{
+  background:rgba(14,27,42,0.85);
+  padding:1.75rem 1.5rem;text-align:center;
+  transition:background 0.3s;
+}
+.feature-card:hover{background:rgba(255,255,255,0.05)}
+.feat-icon{font-size:1.6rem;margin-bottom:0.8rem;color:var(--gold2)}
+.feat-title{font-family:'Cinzel',serif;font-size:0.8rem;letter-spacing:0.12em;color:var(--cream);margin-bottom:0.4rem}
+.feat-desc{font-size:0.78rem;color:rgba(250,246,237,0.45);line-height:1.6}
+
+/* ─── MODAL ─── */
+.modal-backdrop{
+  display:none;position:fixed;inset:0;
+  background:rgba(5,10,18,0.85);
+  z-index:1000;
+  align-items:center;justify-content:center;
+  padding:1rem;
+  backdrop-filter:blur(4px);
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  background:var(--ink2);
+  border:1px solid rgba(212,175,55,0.35);
+  border-radius:20px;
+  padding:2.5rem;
+  width:100%;max-width:480px;
+  max-height:90vh;overflow-y:auto;
+  animation:modalIn 0.35s ease;
+  position:relative;
+}
+.modal-ornament{
+  text-align:center;font-size:1.2rem;
+  color:var(--gold2);letter-spacing:0.4em;
+  margin-bottom:1rem;
+}
+.modal-title{
+  font-family:'Cinzel',serif;font-size:1.4rem;font-weight:700;
+  color:var(--gold3);text-align:center;margin-bottom:0.25rem;
+}
+.modal-space-id{
+  text-align:center;font-size:0.78rem;letter-spacing:0.12em;
+  color:rgba(250,246,237,0.4);text-transform:uppercase;margin-bottom:1.5rem;
+}
+.modal-price-box{
+  background:rgba(212,175,55,0.08);
+  border:1px solid rgba(212,175,55,0.25);
+  border-radius:10px;padding:1rem;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.75rem;
+}
+.modal-price-label{font-size:0.75rem;letter-spacing:0.1em;color:rgba(250,246,237,0.4);text-transform:uppercase}
+.modal-price-amt{font-family:'Cinzel',serif;font-size:1.6rem;font-weight:700;color:var(--gold3)}
+.modal-price-sub{font-size:0.7rem;color:rgba(250,246,237,0.3)}
+
+/* Card preview */
+.card-preview{
+  background:linear-gradient(135deg,#162840 0%,#1E3A5A 100%);
+  border:1px solid rgba(212,175,55,0.3);
+  border-radius:14px;padding:1.25rem 1.5rem;
+  margin-bottom:1.5rem;
+  position:relative;overflow:hidden;
+}
+.card-preview::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle, rgba(212,175,55,0.12), transparent 70%);
+}
+.card-band{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;
+}
+.card-chip{
+  width:32px;height:24px;background:var(--gold2);border-radius:5px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.3);
+}
+.card-brand{font-size:0.7rem;letter-spacing:0.15em;color:rgba(255,255,255,0.5);text-transform:uppercase}
+.card-num{
+  font-size:0.85rem;letter-spacing:0.2em;font-family:monospace;
+  color:rgba(255,255,255,0.85);margin-bottom:0.75rem;
+}
+.card-foot{display:flex;justify-content:space-between;align-items:flex-end}
+.card-name{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.6)}
+.card-exp{font-size:0.8rem;color:rgba(255,255,255,0.75)}
+
+/* Form */
+.form-divider{
+  display:flex;align-items:center;gap:0.75rem;
+  margin:1.25rem 0 1rem;
+  font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:rgba(250,246,237,0.3);
+}
+.form-divider::before,.form-divider::after{content:'';flex:1;height:0.5px;background:rgba(212,175,55,0.2)}
+.form-group{margin-bottom:1rem}
+.form-label{display:block;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(250,246,237,0.4);margin-bottom:0.4rem}
+.form-input{
+  width:100%;padding:0.75rem 1rem;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(212,175,55,0.2);
+  border-radius:8px;
+  font-size:0.9rem;font-family:'DM Sans',sans-serif;
+  color:var(--cream);outline:none;
+  transition:border-color 0.2s, box-shadow 0.2s;
+}
+.form-input::placeholder{color:rgba(250,246,237,0.2)}
+.form-input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,175,55,0.12)}
+.form-row{display:flex;gap:1rem}
+.form-row .form-group{flex:1}
+.secure-note{
+  font-size:0.72rem;color:rgba(250,246,237,0.3);
+  line-height:1.6;margin-bottom:1.25rem;
+  display:flex;gap:0.5rem;align-items:flex-start;
+}
+.btn-confirm{
+  width:100%;padding:0.9rem;
+  background:linear-gradient(135deg,var(--gold-dim),var(--gold2));
+  color:var(--ink);border:none;border-radius:10px;
+  font-family:'Cinzel',serif;font-size:0.85rem;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.2s;
+}
+.btn-confirm:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 6px 20px var(--glow)}
+.btn-cancel{
+  width:100%;padding:0.75rem;
+  background:transparent;color:rgba(250,246,237,0.35);
+  border:1px solid rgba(250,246,237,0.1);
+  border-radius:10px;
+  font-size:0.8rem;font-family:'DM Sans',sans-serif;
+  cursor:pointer;margin-top:0.6rem;transition:all 0.2s;
+}
+.btn-cancel:hover{color:rgba(250,246,237,0.6);border-color:rgba(250,246,237,0.2)}
+
+/* ─── SUCCESS OVERLAY ─── */
+.success-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(5,10,18,0.9);
+  z-index:2000;
+  align-items:center;justify-content:center;
+  padding:1rem;
+  backdrop-filter:blur(6px);
+}
+.success-overlay.open{display:flex}
+.success-box{
+  background:var(--ink2);
+  border:1px solid rgba(212,175,55,0.4);
+  border-radius:20px;
+  padding:3rem 2.5rem;
+  text-align:center;max-width:360px;
+  animation:modalIn 0.4s ease;
+}
+.success-star{
+  font-size:3rem;color:var(--gold2);margin-bottom:1rem;
+  animation:spin 1s ease;
+}
+.success-title{
+  font-family:'Cinzel',serif;font-size:1.5rem;font-weight:700;
+  color:var(--gold3);margin-bottom:0.5rem;
+}
+.success-arabic{
+  font-family:'Amiri',serif;font-size:1.2rem;
+  color:var(--gold2);direction:rtl;
+  margin-bottom:1rem;opacity:0.8;
+}
+.success-desc{font-size:0.85rem;color:rgba(250,246,237,0.55);line-height:1.7;margin-bottom:1.5rem}
+.btn-done{
+  padding:0.8rem 2rem;background:var(--gold2);color:var(--ink);
+  border:none;border-radius:10px;
+  font-family:'Cinzel',serif;font-size:0.8rem;font-weight:700;
+  letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;
+  transition:all 0.2s;
+}
+.btn-done:hover{background:var(--gold3)}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes modalIn{from{opacity:0;transform:translateY(30px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes spin{from{transform:rotate(-30deg) scale(0.5)}to{transform:rotate(0) scale(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+@keyframes shimmer{0%{opacity:0.4}50%{opacity:1}100%{opacity:0.4}}
+
+/* ─── SEAT HOVER TOOLTIP ─── */
+.tooltip{
+  position:absolute;
+  background:var(--ink);
+  border:1px solid rgba(212,175,55,0.4);
+  border-radius:8px;
+  padding:0.5rem 0.75rem;
+  font-size:0.78rem;color:var(--cream);
+  pointer-events:none;
+  white-space:nowrap;z-index:50;
+  opacity:0;transition:opacity 0.15s;
+  transform:translate(-50%,-110%);
+  box-shadow:0 4px 16px rgba(0,0,0,0.4);
+}
+.tooltip.show{opacity:1}
+.tooltip-price{color:var(--gold2);font-weight:500}
+
+/* ─── FOOTER ─── */
+.page-footer{
+  text-align:center;padding:2rem 0 1rem;
+  border-top:1px solid rgba(212,175,55,0.1);
+  margin-top:3rem;
+}
+.footer-ornament{font-size:1rem;color:var(--gold2);letter-spacing:0.4em;opacity:0.5;margin-bottom:0.5rem}
+.footer-text{font-size:0.75rem;color:rgba(250,246,237,0.25);letter-spacing:0.08em}
+</style>
+</head>
+<body>
+
+<div class="bg-pattern"></div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-ornament">✦ ✦ ✦</div>
+    <div class="hero-arabic">مسجد النور</div>
+    <h1 class="hero-title">Mezquita Al-Noor</h1>
+    <div class="hero-subtitle">Espacios Sagrados · Propiedad Perpetua</div>
+    <div class="hero-divider"><div class="hero-divider-gem"></div></div>
+    <p class="hero-description">
+      Asegura tu espacio permanente en nuestra sagrada mezquita. Cada lugar de oración es una propiedad a perpetuidad —
+      un vínculo eterno con la comunidad y con Allah. Selecciona tu espacio y regístralo a nombre de tu familia para siempre.
+    </p>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num" id="cnt-avail">0</div>
+      <div class="stat-label">Disponibles</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="cnt-sold">0</div>
+      <div class="stat-label">Adquiridos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="cnt-total">0</div>
+      <div class="stat-label">Total Espacios</div>
+    </div>
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-swatch sw-avail"></div>Disponible</div>
+    <div class="legend-item"><div class="legend-swatch sw-sold"></div>Adquirido</div>
+    <div class="legend-item"><div class="legend-swatch sw-reserved"></div>Reservado</div>
+  </div>
+
+  <!-- FLOOR PLAN -->
+  <div class="floor-section">
+    <div class="floor-label">⬡ Planta de la Sala de Oración — Vista Superior ⬡</div>
+
+    <div class="plan-container" style="position:relative">
+      <div id="tooltip" class="tooltip"></div>
+      <svg id="mosqueSVG" viewBox="0 0 780 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="shadow">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.5)"/>
+          </filter>
+          <pattern id="carpet" width="10" height="10" patternUnits="userSpaceOnUse">
+            <rect width="10" height="10" fill="#1A0D00"/>
+            <path d="M0 5 L10 5 M5 0 L5 10" stroke="rgba(180,120,20,0.2)" stroke-width="0.3"/>
+            <circle cx="5" cy="5" r="1.5" fill="none" stroke="rgba(180,120,20,0.15)" stroke-width="0.3"/>
+          </pattern>
+          <pattern id="marbleFloor" width="40" height="40" patternUnits="userSpaceOnUse">
+            <rect width="40" height="40" fill="#F5F0E4"/>
+            <line x1="0" y1="0" x2="40" y2="40" stroke="rgba(180,160,100,0.2)" stroke-width="0.5"/>
+            <line x1="40" y1="0" x2="0" y2="40" stroke="rgba(180,160,100,0.15)" stroke-width="0.3"/>
+          </pattern>
+          <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2A1E0A"/>
+            <stop offset="100%" stop-color="#1A1208"/>
+          </linearGradient>
+          <linearGradient id="domeGrad" cx="50%" cy="50%" r="50%" fx="50%" fy="30%" gradientUnits="objectBoundingBox" id="domeG">
+            <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.9"/>
+            <stop offset="60%" stop-color="#8A6E08" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#3A2E04" stop-opacity="0.6"/>
+          </linearGradient>
+          <radialGradient id="domeGrad" cx="40%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#F0D060"/>
+            <stop offset="50%" stop-color="#B8960C"/>
+            <stop offset="100%" stop-color="#5A4008"/>
+          </radialGradient>
+        </defs>
+
+        <!-- ── OUTER MOSQUE WALLS ── -->
+        <rect x="40" y="30" width="700" height="460" rx="4" fill="url(#wallGrad)" stroke="rgba(212,175,55,0.5)" stroke-width="1.5"/>
+
+        <!-- Floor inside -->
+        <rect x="55" y="45" width="670" height="430" rx="2" fill="#1C1208"/>
+
+        <!-- ── QIBLA WALL (top) with mihrab ── -->
+        <rect x="55" y="45" width="670" height="52" fill="#25190A" stroke="rgba(212,175,55,0.3)" stroke-width="0.5"/>
+        <!-- Mihrab arch -->
+        <path d="M 355 97 L 355 58 Q 390 30 425 58 L 425 97 Z" fill="#1A0D00" stroke="rgba(212,175,55,0.7)" stroke-width="1.2"/>
+        <path d="M 363 97 L 363 62 Q 390 42 417 62 L 417 97 Z" fill="#120900" stroke="rgba(212,175,55,0.4)" stroke-width="0.7"/>
+        <!-- Mihrab star -->
+        <text x="390" y="78" text-anchor="middle" font-size="10" fill="rgba(212,175,55,0.9)" font-family="serif">✦</text>
+        <!-- Minbar (pulpit) hint -->
+        <polygon points="440,97 440,62 468,97" fill="#1E1206" stroke="rgba(212,175,55,0.3)" stroke-width="0.7"/>
+        <!-- Qibla decorative band -->
+        <line x1="55" y1="100" x2="725" y2="100" stroke="rgba(212,175,55,0.5)" stroke-width="1"/>
+        <text x="390" y="115" text-anchor="middle" font-family="'Amiri',serif" font-size="13" fill="rgba(212,175,55,0.5)" direction="rtl">﷽</text>
+
+        <!-- ── MAIN PRAYER CARPET AREA ── -->
+        <rect x="70" y="122" width="640" height="310" fill="url(#carpet)"/>
+        <!-- Carpet border -->
+        <rect x="70" y="122" width="640" height="310" fill="none" stroke="rgba(180,120,20,0.4)" stroke-width="2"/>
+        <rect x="76" y="128" width="628" height="298" fill="none" stroke="rgba(180,120,20,0.2)" stroke-width="0.8"/>
+
+        <!-- ── COLUMNS (decorative) ── -->
+        <g fill="rgba(212,175,55,0.15)" stroke="rgba(212,175,55,0.3)" stroke-width="0.7">
+          <circle cx="140" cy="145" r="8"/>
+          <circle cx="640" cy="145" r="8"/>
+          <circle cx="140" cy="415" r="8"/>
+          <circle cx="640" cy="415" r="8"/>
+          <!-- column shafts -->
+          <rect x="137" y="153" width="6" height="250" rx="2" fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.2)" stroke-width="0.5"/>
+          <rect x="637" y="153" width="6" height="250" rx="2" fill="rgba(212,175,55,0.08)" stroke="rgba(212,175,55,0.2)" stroke-width="0.5"/>
+        </g>
+
+        <!-- ── PRAYER ROWS SVG GROUP (filled by JS) ── -->
+        <g id="seatsGroup"></g>
+
+        <!-- ── AISLE LINES ── -->
+        <line x1="390" y1="122" x2="390" y2="432" stroke="rgba(212,175,55,0.12)" stroke-width="1" stroke-dasharray="4,6"/>
+
+        <!-- ── ENTRANCE (bottom) ── -->
+        <rect x="55" y="432" width="670" height="43" fill="#25190A" stroke="rgba(212,175,55,0.3)" stroke-width="0.5"/>
+        <rect x="320" y="432" width="140" height="43" fill="#1A0D00" stroke="rgba(212,175,55,0.4)" stroke-width="0.8"/>
+        <text x="390" y="458" text-anchor="middle" font-size="10" fill="rgba(212,175,55,0.5)" font-family="'DM Sans',sans-serif" letter-spacing="0.12em">ENTRADA PRINCIPAL</text>
+
+        <!-- ── CORNER MINARETS (decorative) ── -->
+        <g>
+          <!-- top-left minaret -->
+          <rect x="40" y="30" width="22" height="22" rx="2" fill="#2A1E0A" stroke="rgba(212,175,55,0.5)" stroke-width="1"/>
+          <polygon points="51,20 56,30 46,30" fill="rgba(212,175,55,0.6)"/>
+          <!-- top-right -->
+          <rect x="718" y="30" width="22" height="22" rx="2" fill="#2A1E0A" stroke="rgba(212,175,55,0.5)" stroke-width="1"/>
+          <polygon points="729,20 734,30 724,30" fill="rgba(212,175,55,0.6)"/>
+          <!-- bottom-left -->
+          <rect x="40" y="468" width="22" height="22" rx="2" fill="#2A1E0A" stroke="rgba(212,175,55,0.5)" stroke-width="1"/>
+          <!-- bottom-right -->
+          <rect x="718" y="468" width="22" height="22" rx="2" fill="#2A1E0A" stroke="rgba(212,175,55,0.5)" stroke-width="1"/>
+        </g>
+
+        <!-- ── DOME INDICATOR (center top) ── -->
+        <ellipse cx="390" cy="88" rx="22" ry="14" fill="none" stroke="rgba(212,175,55,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+
+        <!-- ── COMPASS / QIBLA DIRECTION ── -->
+        <g transform="translate(700,460)">
+          <circle cx="0" cy="0" r="14" fill="rgba(0,0,0,0.4)" stroke="rgba(212,175,55,0.4)" stroke-width="0.8"/>
+          <polygon points="0,-10 3,0 0,4 -3,0" fill="rgba(212,175,55,0.7)"/>
+          <polygon points="0,10 3,0 0,-4 -3,0" fill="rgba(255,255,255,0.2)"/>
+          <text x="0" y="-14" text-anchor="middle" font-size="6" fill="rgba(212,175,55,0.6)" font-family="sans-serif">N</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- INFO BAR -->
+    <div class="info-bar" id="infoBar">
+      <div class="info-empty" id="infoEmpty">Selecciona un espacio disponible para ver detalles y adquirirlo</div>
+      <div class="info-content" id="infoContent">
+        <div class="info-left">
+          <div class="info-space-name" id="infoName"></div>
+          <div class="info-space-detail" id="infoDetail"></div>
+        </div>
+        <div class="info-right">
+          <div class="info-price" id="infoPrice"></div>
+          <button class="btn-acquire" id="btnAcquire">Adquirir</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="feature-card">
+      <div class="feat-icon">🕌</div>
+      <div class="feat-title">Propiedad Perpetua</div>
+      <div class="feat-desc">Tu espacio registrado legalmente a nombre de tu familia para siempre</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">📜</div>
+      <div class="feat-title">Escritura Oficial</div>
+      <div class="feat-desc">Documentación notarial y certificado islámico de propiedad del espacio</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">🤲</div>
+      <div class="feat-title">Reservado para Ti</div>
+      <div class="feat-desc">Tu lugar siempre disponible en Yumu'ah, Eid y todas las oraciones</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon">✦</div>
+      <div class="feat-title">Legado Familiar</div>
+      <div class="feat-desc">Transmitible a herederos. Un vínculo generacional con la comunidad</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    <div class="footer-ornament">✦ ✦ ✦</div>
+    <div class="footer-text">Al-Noor · Pagos seguros · Consultas: info@mezquita-alnoor.com</div>
+  </footer>
+</div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBg">
+  <div class="modal">
+    <div class="modal-ornament">✦ بِسْمِ اللهِ ✦</div>
+    <div class="modal-title">Adquirir Espacio</div>
+    <div class="modal-space-id" id="modalSpaceId"></div>
+
+    <div class="modal-price-box">
+      <div>
+        <div class="modal-price-label">Precio del espacio</div>
+        <div class="modal-price-amt" id="modalPriceAmt"></div>
+      </div>
+      <div style="text-align:right">
+        <div class="modal-price-label">Pago único</div>
+        <div class="modal-price-sub">Propiedad perpetua</div>
+      </div>
+    </div>
+
+    <!-- Card preview -->
+    <div class="card-preview">
+      <div class="card-band">
+        <div class="card-chip"></div>
+        <div class="card-brand">Al-Noor · Pago Seguro</div>
+      </div>
+      <div class="card-num" id="cPrevNum">•••• •••• •••• ••••</div>
+      <div class="card-foot">
+        <div>
+          <div style="font-size:0.62rem;color:rgba(255,255,255,0.35);margin-bottom:2px;letter-spacing:0.1em">TITULAR</div>
+          <div class="card-name" id="cPrevName">TU NOMBRE</div>
+        </div>
+        <div>
+          <div style="font-size:0.62rem;color:rgba(255,255,255,0.35);margin-bottom:2px;letter-spacing:0.1em">VENCE</div>
+          <div class="card-exp" id="cPrevExp">MM/AA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-divider">Datos del titular</div>
+
+    <div class="form-group">
+      <label class="form-label">Nombre completo</label>
+      <input type="text" class="form-input" id="fName" placeholder="Ej: Ahmed Al-Rashid" autocomplete="name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Número de tarjeta</label>
+      <input type="tel" class="form-input" id="fCard" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="cc-number">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Vencimiento</label>
+        <input type="tel" class="form-input" id="fExp" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp">
+      </div>
+      <div class="form-group">
+        <label class="form-label">CVV</label>
+        <input type="tel" class="form-input" id="fCvv" placeholder="•••" maxlength="3" autocomplete="cc-csc">
+      </div>
+    </div>
+
+    <div class="secure-note">
+      <span>🔒</span>
+      <span>Pago procesado con cifrado SSL de 256 bits. Al confirmar, el espacio quedará registrado permanentemente a tu nombre.</span>
+    </div>
+
+    <button class="btn-confirm" id="btnConfirm">Confirmar Adquisición</button>
+    <button class="btn-cancel" id="btnCancel">Cancelar</button>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-star">✦</div>
+    <div class="success-title">Espacio Adquirido</div>
+    <div class="success-arabic">الحمد لله</div>
+    <div class="success-desc" id="successDesc"></div>
+    <button class="btn-done" id="btnDone">Continuar</button>
+  </div>
+</div>
+
+<script>
+// ─── CONFIG ───
+const ROWS = 8;
+const COLS = 10;
+
+const ROW_LABELS = ['Fajr','Dhuhr','Asr','Maghrib','Isha','Jumu\'ah','Tarawih','Eid'];
+const ROW_PRICES = [2800, 2400, 2000, 1800, 1600, 2200, 1400, 3200];
+const ROW_COLORS = {
+  'Fajr':    {avail:'#1E5C3A', hover:'#27784A', sold:'#5C1E1E', reserved:'#5C4A1E'},
+  'Dhuhr':   {avail:'#1A5235', hover:'#236B45', sold:'#521A1A', reserved:'#52421A'},
+  'Asr':     {avail:'#164830', hover:'#1F6040', sold:'#481616', reserved:'#483A16'},
+  'Maghrib': {avail:'#124030', hover:'#1A553E', sold:'#401212', reserved:'#403412'},
+  'Isha':    {avail:'#0E3828', hover:'#164A36', sold:'#380E0E', reserved:'#382E0E'},
+  'Jumu\'ah':{avail:'#244B38', hover:'#2E6349', sold:'#4B2424', reserved:'#4B3C24'},
+  'Tarawih': {avail:'#1C4432', hover:'#265A42', sold:'#441C1C', reserved:'#443A1C'},
+  'Eid':     {avail:'#206040', hover:'#2A7A52', sold:'#602020', reserved:'#604A20'},
+};
+
+const states = {};
+const soldPreset  = [[0,2],[0,5],[0,8],[1,0],[1,3],[1,7],[2,1],[2,4],[2,6],[2,9],[3,2],[3,5],[3,8],[4,0],[4,3],[4,7],[5,1],[5,4],[5,9],[6,2],[6,6],[7,0],[7,4],[7,8]];
+const reservedPreset = [[0,1],[1,6],[2,8],[3,4],[4,5],[5,7],[6,3],[7,6]];
+
+for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) states[`${r}-${c}`]='available';
+soldPreset.forEach(([r,c])=>states[`${r}-${c}`]='sold');
+reservedPreset.forEach(([r,c])=>states[`${r}-${c}`]='reserved');
+
+let selected = null;
+
+// ─── RENDER GRID ───
+function renderGrid(){
+  const g = document.getElementById('seatsGroup');
+  g.innerHTML = '';
+
+  // Dimensions for seats in the carpet area
+  // Carpet: x=70,y=122, w=640, h=310
+  const padX = 20, padY = 14;
+  const totalW = 640 - padX*2;
+  const totalH = 310 - padY*2;
+  const cellW = totalW / COLS;
+  const cellH = totalH / ROWS;
+  const gapX = 3, gapY = 4;
+  const startX = 70 + padX;
+  const startY = 122 + padY;
+
+  // Row labels on the left
+  for(let r=0;r<ROWS;r++){
+    const y = startY + r*cellH + cellH/2;
+    const lbl = document.createElementNS('http://www.w3.org/2000/svg','text');
+    lbl.setAttribute('x', startX - 8);
+    lbl.setAttribute('y', y + 4);
+    lbl.setAttribute('text-anchor','end');
+    lbl.setAttribute('font-size','7');
+    lbl.setAttribute('fill','rgba(212,175,55,0.35)');
+    lbl.setAttribute('font-family','DM Sans,sans-serif');
+    lbl.setAttribute('letter-spacing','0.05em');
+    lbl.textContent = ROW_LABELS[r];
+    g.appendChild(lbl);
+  }
+
+  for(let r=0;r<ROWS;r++){
+    for(let c=0;c<COLS;c++){
+      const k = `${r}-${c}`;
+      const state = states[k];
+      const isSelected = selected === k;
+      const col = ROW_COLORS[ROW_LABELS[r]];
+
+      const x = startX + c*cellW + gapX/2;
+      const y = startY + r*cellH + gapY/2;
+      const w = cellW - gapX;
+      const h = cellH - gapY;
+
+      const cell = document.createElementNS('http://www.w3.org/2000/svg','g');
+      cell.setAttribute('data-key',k);
+
+      // Main rect
+      const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+      rect.setAttribute('x', x);
+      rect.setAttribute('y', y);
+      rect.setAttribute('width', w);
+      rect.setAttribute('height', h);
+      rect.setAttribute('rx', '3');
+
+      let fill, stroke;
+      if(state==='available'){
+        fill = isSelected ? col.hover : col.avail;
+        stroke = isSelected ? 'rgba(212,175,55,0.9)' : 'rgba(180,140,20,0.3)';
+      } else if(state==='sold'){
+        fill = col.sold; stroke = 'rgba(140,40,40,0.4)';
+      } else {
+        fill = col.reserved; stroke = 'rgba(140,100,0,0.4)';
+      }
+
+      rect.setAttribute('fill', fill);
+      rect.setAttribute('stroke', stroke);
+      rect.setAttribute('stroke-width', isSelected ? '1.2' : '0.5');
+      cell.appendChild(rect);
+
+      // Inner decoration based on state
+      if(state==='available'){
+        // Prayer rug pattern lines
+        const cx = x + w/2, cy = y + h/2;
+        const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+        line.setAttribute('x1',x+3); line.setAttribute('y1',cy);
+        line.setAttribute('x2',x+w-3); line.setAttribute('y2',cy);
+        line.setAttribute('stroke','rgba(255,255,255,0.08)'); line.setAttribute('stroke-width','0.5');
+        cell.appendChild(line);
+
+        if(isSelected){
+          const glow = document.createElementNS('http://www.w3.org/2000/svg','rect');
+          glow.setAttribute('x',x); glow.setAttribute('y',y);
+          glow.setAttribute('width',w); glow.setAttribute('height',h);
+          glow.setAttribute('rx','3');
+          glow.setAttribute('fill','rgba(212,175,55,0.15)');
+          cell.appendChild(glow);
+
+          const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+          dot.setAttribute('cx', x+w/2); dot.setAttribute('cy', y+h/2);
+          dot.setAttribute('r','2.5'); dot.setAttribute('fill','rgba(212,175,55,0.8)');
+          cell.appendChild(dot);
+        }
+      } else if(state==='sold'){
+        const cx=x+w/2,cy=y+h/2,s=4;
+        const cross = document.createElementNS('http://www.w3.org/2000/svg','g');
+        cross.innerHTML=`<line x1="${cx-s}" y1="${cy-s}" x2="${cx+s}" y2="${cy+s}" stroke="rgba(255,120,120,0.35)" stroke-width="1.2"/>
+        <line x1="${cx+s}" y1="${cy-s}" x2="${cx-s}" y2="${cy+s}" stroke="rgba(255,120,120,0.35)" stroke-width="1.2"/>`;
+        cell.appendChild(cross);
+      } else {
+        // reserved dot
+        const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        dot.setAttribute('cx',x+w/2); dot.setAttribute('cy',y+h/2);
+        dot.setAttribute('r','3'); dot.setAttribute('fill','rgba(240,190,50,0.45)');
+        cell.appendChild(dot);
+      }
+
+      // Label: col number
+      if(w > 18){
+        const lbl = document.createElementNS('http://www.w3.org/2000/svg','text');
+        lbl.setAttribute('x', x+w/2); lbl.setAttribute('y', y+h-3);
+        lbl.setAttribute('text-anchor','middle'); lbl.setAttribute('font-size','6.5');
+        lbl.setAttribute('fill','rgba(255,255,255,0.3)');
+        lbl.setAttribute('font-family','DM Sans,sans-serif');
+        lbl.textContent = c+1;
+        cell.appendChild(lbl);
+      }
+
+      if(state==='available'){
+        cell.style.cursor='pointer';
+        cell.addEventListener('click',()=>selectSeat(k,r,c));
+        cell.addEventListener('mouseenter',(e)=>onHover(e,k,r,c,true));
+        cell.addEventListener('mouseleave',(e)=>onHover(e,k,r,c,false));
+      }
+
+      g.appendChild(cell);
+    }
+  }
+}
+
+function selectSeat(k,r,c){
+  selected = (selected===k) ? null : k;
+  renderGrid();
+  updateInfoBar(r,c);
+}
+
+function onHover(e,k,r,c,entering){
+  if(!entering){
+    document.getElementById('tooltip').classList.remove('show');
+    return;
+  }
+  const state = states[k];
+  if(state!=='available') return;
+  const svg = document.getElementById('mosqueSVG');
+  const rect2 = svg.getBoundingClientRect();
+  const container = svg.closest('.plan-container');
+  const cRect = container.getBoundingClientRect();
+  // Get SVG coords
+  const svgEl = e.currentTarget.querySelector('rect');
+  const bb = svgEl.getBoundingClientRect();
+  const tip = document.getElementById('tooltip');
+  const px = bb.left + bb.width/2 - cRect.left;
+  const py = bb.top - cRect.top;
+  tip.style.left = px+'px';
+  tip.style.top = py+'px';
+  tip.innerHTML = `<strong>${ROW_LABELS[r]}</strong> · Pos. ${c+1} — <span class="tooltip-price">$${ROW_PRICES[r].toLocaleString()}</span>`;
+  tip.classList.add('show');
+}
+
+function updateInfoBar(r,c){
+  const empty = document.getElementById('infoEmpty');
+  const content = document.getElementById('infoContent');
+  if(selected===null){
+    empty.style.display='block'; content.style.display='none'; return;
+  }
+  empty.style.display='none'; content.style.display='flex';
+  document.getElementById('infoName').textContent=`Fila ${ROW_LABELS[r]} · Espacio ${c+1}`;
+  document.getElementById('infoDetail').textContent=`Sala principal · Posición ${c+1} desde la izquierda · Fila ${r+1} desde la Qibla`;
+  document.getElementById('infoPrice').textContent=`$${ROW_PRICES[r].toLocaleString()} USD`;
+}
+
+function updateStats(){
+  let avail=0,sold=0,total=ROWS*COLS;
+  Object.values(states).forEach(s=>{
+    if(s==='available') avail++;
+    if(s==='sold') sold++;
+  });
+  document.getElementById('cnt-avail').textContent=avail;
+  document.getElementById('cnt-sold').textContent=sold;
+  document.getElementById('cnt-total').textContent=total;
+}
+
+// ─── ACQUIRE BUTTON ───
+document.getElementById('btnAcquire').addEventListener('click',()=>{
+  if(!selected) return;
+  const [r,c] = selected.split('-').map(Number);
+  document.getElementById('modalSpaceId').textContent=`Fila ${ROW_LABELS[r]} · Espacio ${c+1} · Posición ${c+1} desde la izquierda`;
+  document.getElementById('modalPriceAmt').textContent=`$${ROW_PRICES[r].toLocaleString()} USD`;
+  document.getElementById('fName').value='';
+  document.getElementById('fCard').value='';
+  document.getElementById('fExp').value='';
+  document.getElementById('fCvv').value='';
+  document.getElementById('cPrevNum').textContent='•••• •••• •••• ••••';
+  document.getElementById('cPrevName').textContent='TU NOMBRE';
+  document.getElementById('cPrevExp').textContent='MM/AA';
+  document.getElementById('modalBg').classList.add('open');
+});
+
+// ─── FORM LIVE PREVIEW ───
+document.getElementById('fName').addEventListener('input',function(){
+  document.getElementById('cPrevName').textContent=this.value.toUpperCase()||'TU NOMBRE';
+});
+document.getElementById('fCard').addEventListener('input',function(){
+  let v=this.value.replace(/\D/g,'').substring(0,16);
+  this.value=v.replace(/(.{4})/g,'$1 ').trim();
+  const last4=v.slice(-4)||'••••';
+  document.getElementById('cPrevNum').textContent=`•••• •••• •••• ${last4.padEnd(4,'•')}`;
+});
+document.getElementById('fExp').addEventListener('input',function(){
+  let v=this.value.replace(/\D/g,'');
+  if(v.length>=2) v=v.slice(0,2)+'/'+v.slice(2);
+  this.value=v.substring(0,5);
+  document.getElementById('cPrevExp').textContent=this.value||'MM/AA';
+});
+
+// ─── CONFIRM ───
+document.getElementById('btnConfirm').addEventListener('click',()=>{
+  const name=document.getElementById('fName').value.trim();
+  const card=document.getElementById('fCard').value.replace(/\s/g,'');
+  const exp=document.getElementById('fExp').value.trim();
+  const cvv=document.getElementById('fCvv').value.trim();
+  if(!name||card.length<16||exp.length<5||cvv.length<3){
+    alert('Por favor completa todos los campos correctamente.');
+    return;
+  }
+  if(!selected) return;
+  const [r,c]=selected.split('-').map(Number);
+  states[selected]='sold';
+  document.getElementById('successDesc').textContent=
+    `El espacio en Fila ${ROW_LABELS[r]}, posición ${c+1} ha sido registrado a nombre de ${name}. Recibirás el certificado de propiedad por correo electrónico en 24 horas. بارك الله فيك`;
+  document.getElementById('modalBg').classList.remove('open');
+  document.getElementById('successOverlay').classList.add('open');
+  selected=null;
+  renderGrid();
+  updateStats();
+  document.getElementById('infoEmpty').style.display='block';
+  document.getElementById('infoContent').style.display='none';
+});
+
+document.getElementById('btnCancel').addEventListener('click',()=>document.getElementById('modalBg').classList.remove('open'));
+document.getElementById('modalBg').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
+document.getElementById('btnDone').addEventListener('click',()=>document.getElementById('successOverlay').classList.remove('open'));
+
+// ─── INIT ───
+updateStats();
+renderGrid();
+</script>
+</body>
+</html>
